@@ -64,12 +64,12 @@ export const FloatingTaskBoard: React.FC<FloatingTaskBoardProps> = ({
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ opacity: 0, x: 16, scale: 0.96 }}
+        initial={{ opacity: 0, x: -16, scale: 0.96 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
-        exit={{ opacity: 0, x: 16, scale: 0.96 }}
+        exit={{ opacity: 0, x: -16, scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 320, damping: 26 }}
         dir={getDir()}
-        className="fixed bottom-6 right-4 sm:right-[244px] z-30 w-[238px] max-w-[calc(100vw-2rem)] sm:max-w-[calc(100vw-262px)] select-none rounded-2xl border bg-white/88 dark:bg-[#0B1522]/90 backdrop-blur-md shadow-xl overflow-hidden"
+        className="fixed bottom-6 left-4 z-30 w-[238px] max-w-[calc(100vw-2rem)] select-none rounded-2xl border bg-white/88 dark:bg-[#0B1522]/90 backdrop-blur-md shadow-xl overflow-hidden"
         style={{ borderColor: palette.borderHex }}
       >
         <div
@@ -111,15 +111,13 @@ export const FloatingTaskBoard: React.FC<FloatingTaskBoardProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onToggleActivity(item.id)}
-                  className={`w-full text-start px-2.5 py-1.5 rounded-xl border text-[11px] flex items-center gap-2 transition-all cursor-pointer ${
-                    item.completed
+                  className={`w-full text-start px-2.5 py-1.5 rounded-xl border text-[11px] flex items-center gap-2 transition-all cursor-pointer ${\n                    item.completed
                       ? 'bg-slate-100/70 dark:bg-[#132133]/40 border-slate-200/60 dark:border-[#2B405B]/40 opacity-55'
                       : 'bg-white/95 dark:bg-[#132133]/85 border-slate-200/80 dark:border-[#2B405B]/70 hover:opacity-95'
                   }`}
                 >
                   <span
-                    className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
-                      item.completed
+                    className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${\n                      item.completed
                         ? 'text-white border-transparent'
                         : 'border-slate-300 dark:border-[#415A77]'
                     }`}
